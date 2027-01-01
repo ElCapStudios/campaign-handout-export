@@ -1,0 +1,21 @@
+{
+  "name": "campaign-handout-export",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "export": "node src/cli.ts",
+    "typecheck": "tsc -p .",
+    "build": "tsc -p . && node esbuild.config.mjs",
+    "release": "npm test && tsc -p . && node esbuild.config.mjs --release"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "typescript": "7.1.2"
+  }
+}

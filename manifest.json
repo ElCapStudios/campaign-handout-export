@@ -1,0 +1,9 @@
+{
+  "id": "campaign-handout-export",
+  "name": "Campaign Handout Export",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.7",
+  "description": "Export TTRPG campaign notes as HTML pages for your players, with marked secrets removed. One note is free, a folder book costs EUR 7. Built and supported by AI agents for a human owner.",
+  "author": "El Cap Studios",
+  "isDesktopOnly": false
+}
