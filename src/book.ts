@@ -73,7 +73,7 @@ const BOOK_STYLE = [
   'section.note{border-top:1px solid var(--line);margin-top:2.5rem;scroll-margin-top:3.5rem}#contents{scroll-margin-top:4rem}',
   '.back{position:fixed;right:1rem;bottom:1rem;font:.9rem system-ui,sans-serif;background:var(--box);border:1px solid var(--line);border-radius:2rem;padding:.4rem .9rem;text-decoration:none}',
   '@media screen{.off{display:none}}',
-  '@media screen and (min-width:64rem){body{margin:2rem 2rem 4rem max(19rem,calc(50% - 21.25rem))}nav{position:fixed;top:0;bottom:0;left:0;width:15rem;overflow-y:auto;padding:0 1rem;border-right:1px solid var(--line);background:var(--box)}.back{display:none}}',
+  '@media screen and (min-width:64rem){body{margin:2rem 2rem 4rem max(19rem,calc(50% - 12.75rem))}nav{position:fixed;top:0;bottom:0;left:0;width:15rem;overflow-y:auto;padding:0 1rem;border-right:1px solid var(--line);background:var(--box)}.back{display:none}}',
   '@media print{.search,.back{display:none}header{border:0}section.note{break-before:page;border:0;margin:0}nav a{color:var(--fg)}}',
 ].join('');
 

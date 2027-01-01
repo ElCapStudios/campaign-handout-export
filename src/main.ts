@@ -280,7 +280,7 @@ class BookModal extends Modal {
       void this.refresh();
     };
     row.createEl('span', { text: label });
-    row.createEl('small', { text: detail });
+    if (detail) row.createEl('small', { text: detail });
   }
 
   draw(scan: Scan, made: Made) {
@@ -292,7 +292,11 @@ class BookModal extends Modal {
     contentEl.createEl('h3', { text: 'Titles in the book' });
     contentEl.createEl('p', { text: 'Each title is printed in the book. Check that none of them tells a secret.' });
     const titles = contentEl.createDiv({ cls: 'che-list' });
-    for (const { path, title } of scan.titles) this.tickRow(titles, path, title, book.notes.find((n) => n.path === path)!.rel);
+    for (const { path, title } of scan.titles) {
+      const rel = book.notes.find((n) => n.path === path)!.rel;
+      // The file name is shown only when the title is not the same.
+      this.tickRow(titles, path, title, rel.split('/').pop() === title ? '' : rel);
+    }
 
     if (out.length) {
       contentEl.createEl('h3', { text: 'Left out' });
@@ -414,12 +418,27 @@ class ExportSettings extends PluginSettingTab {
         }),
       );
 
-    let code = this.plugin.settings.code ?? '';
-    new Setting(this.containerEl)
+    const area = this.containerEl.createDiv();
+    // Without a saved code the box is there at once.
+    if (!this.plugin.settings.code) return this.codeForm(area);
+    void codeMatches(this.plugin.settings.code, release.codeHashes).then((unlocked) => {
+      if (!unlocked) return this.codeForm(area);
+      new Setting(area).setName('Unlocked').addButton((button) =>
+        button.setButtonText('Enter another code').onClick(() => {
+          area.empty();
+          this.codeForm(area, false);
+        }),
+      );
+    });
+  }
+
+  codeForm(area: HTMLElement, locked = true) {
+    let code = '';
+    new Setting(area)
       .setName('Unlock code')
       .setDesc(`For saving a player book. ${PRICE}. The code is checked on this device only.`)
       .addText((text) =>
-        text.setValue(code).onChange((value) => {
+        text.onChange((value) => {
           code = value;
         }),
       )
@@ -435,12 +454,7 @@ class ExportSettings extends PluginSettingTab {
           this.display();
         }),
       );
-
-    const status = this.containerEl.createDiv();
-    void codeMatches(this.plugin.settings.code, release.codeHashes).then((unlocked) => {
-      if (unlocked) status.createEl('p', { text: 'Unlocked' });
-      else buyLink(status);
-    });
+    if (locked) buyLink(area);
   }
 }
 

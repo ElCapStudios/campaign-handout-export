@@ -35,6 +35,12 @@ The page your players get:
 >
 > The council offers 40 silver.
 
+![A note with a marked secret in Obsidian](images/shot-1-note.png)
+
+![The preview and the removal report before you save](images/shot-2-preview.png)
+
+![A player book in a web browser](images/shot-3-book.png)
+
 ## How to mark a secret
 
 **To hide a section,** put each marker alone on its own line:
@@ -99,7 +105,7 @@ No subscription.
 
 Before you pay, run **Export folder as player book**. You can see which notes would go in and which are stopped.
 
-**Buy:** [PAYMENT LINK]
+**Buy:** [Player book unlock, EUR 7](https://buy.stripe.com/aFaaEY0bIdC063A8lPaVa00). Stripe can show the price in your own currency.
 
 EUR 7, one time. Campaign Handout Export is made by El Cap Studios, Workhub, 6 Fern Road, Sandyford Business Park, Dublin 18, D18 FP98, Ireland, wardleaf@elcapstudios.com. Sold through Link is the seller of record. Your unlock code shows on the page after payment. Refund within 14 days, no reason needed. [Terms](TERMS.md) [Privacy](PRIVACY.md)
 
